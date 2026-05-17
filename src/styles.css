@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  user-select: none;
+}
+
+@layer components {
+  .input-group {
+    @apply bg-transparent p-0 text-sm;
+  }
+
+  .input-group > span {
+    @apply mb-2 block text-xs uppercase tracking-[0.14em] text-slate-300;
+  }
+
+  .input-group > input,
+  .input-group > select {
+    @apply w-full appearance-none rounded-2xl border border-slate-600/55 bg-slate-950/90 px-4 py-3 text-sm text-white outline-none transition;
+    @apply focus:border-amber-300/75 focus:ring-2 focus:ring-amber-300/20;
+  }
+
+  .btn {
+    @apply rounded-2xl border border-amber-200/35 bg-amber-200/15 px-4 py-2.5 text-sm font-medium text-amber-100 transition hover:bg-amber-200/25;
+  }
+
+  .btn-secondary {
+    @apply border-slate-300/25 bg-slate-300/10 text-slate-100 hover:bg-slate-300/20;
+  }
+
+  .panel {
+    @apply rounded-2xl border border-white/15 bg-slate-900/70 p-4;
+  }
+
+  .switch-row {
+    @apply flex items-center justify-between gap-3 text-sm text-slate-100;
+  }
+
+  .switch-row input[type='checkbox'] {
+    @apply h-5 w-10 cursor-pointer appearance-none rounded-full border border-white/20 bg-slate-800 p-0.5 transition;
+    position: relative;
+  }
+
+  .switch-row input[type='checkbox']::after {
+    content: '';
+    @apply absolute left-0.5 top-0.5 h-3.5 w-3.5 rounded-full bg-slate-200 transition;
+  }
+
+  .switch-row input[type='checkbox']:checked {
+    @apply bg-amber-300/30;
+  }
+
+  .switch-row input[type='checkbox']:checked::after {
+    transform: translateX(19px);
+    @apply bg-amber-200;
+  }
+
+  .input-group > input[type='time']::-webkit-calendar-picker-indicator {
+    filter: invert(0.85);
+    cursor: pointer;
+  }
+
+  .window-chrome {
+    -webkit-app-region: drag;
+  }
+
+  .window-chrome * {
+    -webkit-app-region: drag;
+    user-select: none;
+  }
+
+  .no-drag {
+    -webkit-app-region: no-drag;
+  }
+
+  .no-drag * {
+    -webkit-app-region: no-drag;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    -webkit-app-region: no-drag;
+    user-select: text;
+  }
+}
